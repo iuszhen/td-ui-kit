@@ -40,6 +40,55 @@
 
 ---
 
+## [0.16.0] - 2026-12-14
+
+**补图表组件：TVision（腾讯官方图表库）**
+
+### 背景
+用户问：TDesign 有没有图表组件？
+
+先查 `tdesign-mobile-vue` 的 67 个组件 → 没有图表。
+再查腾讯设计系统 → 找到了 **TVision**：
+  腾讯多团队协同建设的图表组件库，设计语言继承 TDesign
+  20 大类、70+ 小类图表
+  在 TDesign 官网领用：tdesign.tencent.com/source?tab=web-chart
+
+之前一直把图表当「缺口」，其实是有官方方案的。
+
+### 新增 03-components/TVISION.md
+
+- 事实：TVision 是什么、规模、领用地址
+- 四个平台链接（TDesign 官网 / Figma / Sketch / 即时设计）
+- 什么场景用 TVision、什么不用
+- 配色接入 TDesign token（品牌色 / 扩展色 / 轴线 / 轴标签）
+- 移动端图表尺寸要求
+- AI 生成流程：先查 GAP-007 → 标 🚧 注明用 TVision → 不要自己画
+- HTML 原型里用占位 + 标注，不硬画假图表
+
+### GAPS.md 新增 GAP-007 · 图表
+
+| 项 | 内容 |
+|---|---|
+| 为什么缺 | tdesign-mobile-vue 基础组件库没有图表 |
+| 可用 | TVision（设计语言继承 TDesign） |
+| 怎么领 | tdesign.tencent.com/source?tab=web-chart |
+
+附「该用哪个」判断表（折线图→TVision / 指标卡→Cell / 进度条→Progress）。
+
+### RULES.md 两处
+
+- R5 第 1 步：加「特例：图表」——图表不在 components.json，
+  但 TDesign 体系有 TVision，不算缺口
+- R6 禁止糊弄表：加「用 div 硬画图表」（图表有 TVision）
+
+### README 更新
+
+- 组件目录表加 TVISION.md
+- 目录树加 TVISION.md
+- 文件数 7 → 8，缺口数 11 → 12
+
+---
+
 ## [0.15.0] - 2026-12-14
 
 **补「场景 → 变量 / 组件」对照表：颜色有速查，11 个模式都有组件表**
