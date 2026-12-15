@@ -1,6 +1,6 @@
-# td-kit-m
+# td-ui-kit
 
-**TDesign 移动端设计规范 · v0.14**
+**TDesign 移动端设计规范 · v0.15**
 
 一套给 AI 读的设计规范。不含任何工具、代码、生成能力——只有规范本身。
 
@@ -98,7 +98,7 @@
 ### 完整目录树
 
 ```
-td-kit-m/
+td-ui-kit/
 ├── README.md              本文
 ├── CHANGELOG.md           变更记录
 ├── DEPENDENCIES.md        数据来源和依赖
@@ -251,6 +251,6 @@ td-kit-m/
 
 ## 版本
 
-当前 `v0.14`。变更见 `CHANGELOG.md`（含发版规则）。
+当前 `v0.15`。变更见 `CHANGELOG.md`（含发版规则）。
 
 **每改动一次规范就升一次版本**，升版要做三件事：改这里第 3 行的版本号、在 CHANGELOG 加一节、提交信息带版本号。

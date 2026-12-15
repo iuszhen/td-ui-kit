@@ -1,6 +1,6 @@
 # 更新日志
 
-本文件记录 td-kit-m 的所有重要变更。
+本文件记录 td-ui-kit 的所有重要变更。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
 ---
@@ -37,6 +37,56 @@
 - 支持自定义主题色覆盖流程
 - 扩充 `official-paths.json` 到更多常用图标
 - 更多页面模式（当前 11 种）
+
+---
+
+## [0.15.0] - 2026-12-14
+
+**补「场景 → 变量 / 组件」对照表：颜色有速查，11 个模式都有组件表**
+
+### 背景
+用户问：AI 看得懂页面哪些地方要用哪些变量、套哪个组件吗？
+
+排查后发现两个缺口：
+1. 颜色只有「变量名 + 值」，没有「这个颜色用在什么场景」
+2. 11 个页面模式里只有 5 个有「场景 → 组件」对照表
+
+### 一、颜色场景速查
+
+tokens.json 的 semantic 新增 `$sceneMap`，27 条「场景 → 变量」：
+  页面背景 → --td-bg-color-page
+  卡片背景 → --td-bg-color-container
+  主文字   → --td-text-color-primary
+  主按钮   → --td-brand-color
+  边框分割线 → --td-component-stroke
+  弹窗遮罩 → --td-mask-active
+  ……（共 27 条，已校验全部变量真实存在）
+
+RULES.md R2 补「背景 / 按钮 / 边框对照表」，
+并指向 semantic.$sceneMap 作为完整版。
+
+### 二、11 个模式补组件对照表
+
+原来缺的 5 个模式补齐（P2 / P8 / P9 / P10 / P11），
+每个加一节「### 组件对照」：场景 | 组件 | 变体。
+
+  P2 底部操作栏：主按钮/次按钮/危险/文字/三按钮
+  P8 弹出面板：Popup placement=bottom + 自绘标题
+  P9 可选项列表：Radio/Checkbox/Search/Empty
+  P10 页面状态：Skeleton/Loading/Empty/Message
+  P11 交互：Toast/Dialog/ActionSheet/Input/Picker
+
+P1/P3/P5/P6/P7 原本就有组件对照（表头不同）；
+P4 区块标题明确「组件库没有，用布局实现」。
+
+RULES.md R3 补一句：
+「某场景用哪个组件，先查 PATTERNS.md 的 11 个模式表，
+ 找不到再翻 components.json。」
+
+### 效果
+
+颜色：27 条场景→变量（新增）
+组件：11 个模式全部有场景→组件对照表
 
 ---
 

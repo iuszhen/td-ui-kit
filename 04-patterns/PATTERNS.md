@@ -6,6 +6,7 @@
 
 ---
 
+
 ## P1 · 标准页面骨架
 
 移动端页面基本都是这个结构。
@@ -50,6 +51,7 @@
 | 底部操作 | Button 按钮 | 见 P2 |
 
 ---
+
 
 ## P2 · 底部操作栏的三种布局
 
@@ -123,6 +125,19 @@
 
 ---
 
+
+### 组件对照
+
+| 场景 | 组件 | 变体 |
+|---|---|---|
+| 主按钮 | Button | variant=base, theme=primary, size=large, block=true |
+| 次按钮（描边） | Button | variant=outline, theme=default, size=large |
+| 危险操作 | Button | variant=base, theme=danger, size=large |
+| 纯文字按钮 | Button | variant=text, theme=primary |
+| 三按钮等宽 | Button ×3 | 前两个 size=medium，主操作 block=true |
+
+---
+
 ## P3 · 信息展示行（★ 最常用，也最容易做错）
 
 **只能用 `Input`，不能用 `Cell`。** Cell 没有右侧 value 位。
@@ -185,6 +200,7 @@
 
 ---
 
+
 ## P4 · 区块标题
 
 组件库没有，用布局实现（不算缺口）。
@@ -216,6 +232,7 @@
 ```
 
 ---
+
 
 ## P5 · 表单字段
 
@@ -285,6 +302,7 @@
 | 开关 | Switch |
 
 ---
+
 
 ## P6 · 列表页
 
@@ -359,6 +377,7 @@
 
 ---
 
+
 ## P7 · 状态标签配色
 
 | 状态 | Tag 变体 |
@@ -372,6 +391,7 @@
 尺寸一律 `size=large, shape=round`（small 只有 16px 高，太小）。
 
 ---
+
 
 ## P8 · 底部弹出面板（Sheet）
 
@@ -443,6 +463,19 @@
 
 ---
 
+
+### 组件对照
+
+| 场景 | 组件 | 变体 |
+|---|---|---|
+| 底部弹出面板 | Popup | placement=bottom |
+| 面板标题 | 自绘 `sheet__title` | 组件库没有「面板标题」 |
+| 关闭按钮 | 自绘（✕） | 或用 CloseIcon |
+| 遮罩 | Popup 自带 | — |
+| 面板内操作 | Button | 见 P2 |
+
+---
+
 ## P9 · 可选项列表（Sheet 内）
 
 ```html
@@ -495,6 +528,19 @@
 
 ---
 
+
+### 组件对照
+
+| 场景 | 组件 | 变体 |
+|---|---|---|
+| 单选列表项 | Radio | 放 Cell 或自绘行内 |
+| 多选列表项 | Checkbox | 同上 |
+| 选中态标记 | 自绘（✓） | 或用 `CheckIcon` |
+| 搜索筛选 | Search | 放面板顶部 |
+| 空搜索结果 | Empty | — |
+
+---
+
 ## P10 · 页面状态全覆盖
 
 任何页面必须实现这五个状态，缺一不可：
@@ -509,6 +555,19 @@
 
 ---
 
+
+### 组件对照
+
+| 场景 | 组件 |
+|---|---|
+| 加载中（列表） | Skeleton theme=cell ×3 |
+| 加载中（整页） | Loading |
+| 空数据 | Empty |
+| 错误提示 | Message |
+| 禁用态 | 组件 disabled=true |
+
+---
+
 ## P11 · 可交互原型的必备交互
 
 HTML 原型不是静态图，以下交互必须能点：
@@ -520,3 +579,14 @@ HTML 原型不是静态图，以下交互必须能点：
 - [ ] Toast 能弹出并自动消失（1.5-2s）
 - [ ] Esc 键能关闭弹层
 - [ ] 弹层打开时 body 不滚动
+
+### 组件对照
+
+| 场景 | 组件 |
+|---|---|
+| 轻提示 | Toast |
+| 确认弹窗 | Dialog |
+| 底部操作面板 | ActionSheet |
+| 输入 | Input |
+| 选择器 | Picker |
+

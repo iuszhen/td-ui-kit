@@ -346,6 +346,27 @@ token 分两层，**只准用语义层**：
 | 品牌色文字、链接按钮 | `--td-text-color-brand` |
 | 深色/彩色底上的文字 | `--td-text-color-anti` |
 
+**背景 / 按钮 / 边框对照表**
+
+| 场景 | 用什么 |
+|---|---|
+| 页面背景 | `--td-bg-color-page` |
+| 卡片 / 容器背景 | `--td-bg-color-container` |
+| 卡片悬停 / 按下 | `--td-bg-color-container-hover` / `-active` |
+| 次级容器（输入框底色等） | `--td-bg-color-secondarycontainer` |
+| 主按钮背景 | `--td-brand-color` |
+| 主按钮悬停 / 按下 | `--td-brand-color-hover` / `-active` |
+| 主按钮禁用 | `--td-brand-color-disabled` |
+| 次按钮 / 选中态浅底 | `--td-brand-color-light` |
+| 危险按钮 | `--td-error-color` |
+| 成功 / 警告 / 错误 提示 | `--td-success-color` / `--td-warning-color` / `--td-error-color` |
+| 边框 / 分割线 | `--td-component-stroke` |
+| 控件边框（输入框等） | `--td-component-border` |
+| 弹窗遮罩 | `--td-mask-active` |
+
+**完整版在 `tokens.json` 的 `semantic.$sceneMap`（27 条）。
+先查这张表，找不到再自己判断。**
+
 ---
 
 ## R3. 组件必须用库里的
@@ -356,6 +377,13 @@ token 分两层，**只准用语义层**：
 - 库里没有 → **走 R5 流程**，不许手搓替代品
 
 判断"有没有"看 `03-components/components.json` 的 `sets` 键。
+
+**某个场景该用哪个组件，先查 `04-patterns/PATTERNS.md`。**
+11 个模式每个都有「场景 → 组件」对照表：
+底部操作栏（P2）· 信息展示行（P3）· 表单字段（P5）· 列表项（P6）·
+状态标签（P7）· 弹出面板（P8）· 可选项列表（P9）· 页面状态（P10）· 交互（P11）。
+
+找不到对应场景，再回来翻 `components.json`。
 
 ### 纯 HTML 原型里，组件表现为 `t-*` 类名
 
