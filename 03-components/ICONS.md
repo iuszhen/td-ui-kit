@@ -1,6 +1,6 @@
 # ICONS — 图标定义与使用规范
 
-图标是 AI 最容易做错的地方：库里有 2364 个，但 AI 经常自己画 SVG、用 emoji，或者猜错名字。
+图标是 AI 最容易做错的地方：库里有 2362 个图标名，但 AI 经常自己画 SVG、用 emoji，或者猜错名字。
 
 ---
 
@@ -336,7 +336,7 @@ import { AddIcon, CheckCircleIcon, FilePdfIcon } from 'tdesign-icons-vue-next';
 
 | 行为 | 为什么不行 |
 |---|---|
-| 自己画 SVG（`<svg><path d="..."/></svg>`） | 库里有 2364 个，没有的说明这个需求本身要问 UI |
+| 自己画 SVG（`<svg><path d="..."/></svg>`） | 库里有 2362 个图标名，没有的说明这个需求本身要问 UI |
 | 用 emoji（🚀 ⚡ ✨ 📄） | 跨平台渲染不一致，视觉完全失控 |
 | 用 Unicode 符号（▢ ◎ ▤ ✕） | 同上，且字重和库内图标对不齐 |
 | 猜图标名（`icon-plus` / `icon_delete`） | 名字没有统一前缀，猜必错 |

@@ -40,6 +40,64 @@
 
 ---
 
+## [0.17.0] - 2026-12-14
+
+**修 8 个遗留问题 + 补 SKILL.md**
+
+### 1. 删除 check.js 的全部引用（9 处）
+
+check.js 早在 v0.6 就删了（工具全移除），但 4 个文件里还留着 9 处引用，
+AI 按 RULES 指示去「跑 check.js」会找不到文件。
+
+改动：
+- RULES.md ：「自查 check.js」→「数 t-* 类名，全是自己起的就是手搓的」
+- EXPORT-ICONS.md：「跑 check.js 校验图标名」→「人工到 ALL-ICONS.json 对」
+- DEPENDENCIES.md：删「想跑合规检查：需要 Node.js」整段，
+  改成「合规检查靠人工看 R10 自检清单」
+- classnames.json：purpose 去掉 check.js 字样
+
+### 2. README 缺口数 12 类 → 7 类
+
+GAPS.md 实际只有 7 个 GAP（001-007），README 写 12 类（三处）。
+
+### 3. DEPENDENCIES.md 删 3 个不存在的文件
+
+表格里列的 `PROMPT.md`、`check.js`、`examples/` 均已删除，同步移除。
+
+### 4. DEPENDENCIES.md 修 4 处旧名 td-kit-s → td-ui-kit
+
+### 5. RULES 的 GAP 示例编号修正
+
+RULES 里的示例如 `GAP-001 日期区间选择器`，但：
+- GAP-001 实际是「大字号金额输入」
+- 日期区间选择在 GAPS.md 第 110 行说「能用 Calendar type=range」，不是缺口
+
+改成 `GAP-001 大字号金额输入`。
+顺带修示例里的 `padding: 16px` 硬编码（违反 R1）→ 改 token 变量；
+回复模板「需要 UI 协助（2 项）」但只列 1 行 → 改为 1 项。
+
+### 6. 新增 SKILL.md
+
+含 frontmatter（name / description），可作为 Skill 安装：
+- description 覆盖中英文触发词
+- 怎么用这份规范（10 个文件按需读）
+- 三条必记
+- 遇到问题查哪里（7 个场景对照）
+- 产出要求
+- 绝对不要做（6 条禁令）
+
+### 7. 图标数量统一为 2362
+
+RULES.md / ICONS.md 里「2364 个」→「2362 个图标名」。
+（2364 是原始数，去重后 2362；json 里 total:2364 保留并附 note）
+
+### 8. README 加 SKILL.md 条目
+
+- 目录树加 SKILL.md
+- 杂项表加 SKILL.md
+
+---
+
 ## [0.16.0] - 2026-12-14
 
 **补图表组件：TVision（腾讯官方图表库）**

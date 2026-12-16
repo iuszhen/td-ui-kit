@@ -1,6 +1,6 @@
 # td-ui-kit
 
-**TDesign 移动端设计规范 · v0.16**
+**TDesign 移动端设计规范 · v0.17**
 
 一套给 AI 读的设计规范。不含任何工具、代码、生成能力——只有规范本身。
 
@@ -33,7 +33,7 @@
 ┌──────────────────▼──────────────────────┐
 │  规范  02-tokens       设计值 144 个      │
 │        04-patterns     页面模式 11 种     │
-│        05-gaps         缺口 12 类         │
+│        05-gaps         缺口 7 类          │
 │         "该用什么、怎么用"                │
 └──────────────────┬──────────────────────┘
                    │ 引用
@@ -87,6 +87,7 @@
 
 | 文件 | 是什么 |
 |---|---|
+| `SKILL.md` | 给 AI 的入口卡片（frontmatter，可安装为 Skill） |
 | `README.md` | 本文 |
 | `CHANGELOG.md` | 版本变更记录 |
 | `DEPENDENCIES.md` | 数据来源说明 |
@@ -100,6 +101,7 @@
 
 ```
 td-ui-kit/
+├── SKILL.md               给 AI 的入口卡片（frontmatter + 怎么用）
 ├── README.md              本文
 ├── CHANGELOG.md           变更记录
 ├── DEPENDENCIES.md        数据来源和依赖
@@ -119,7 +121,7 @@ td-ui-kit/
 │       └── official-paths.json   44 个常用图标的 SVG path
 ├── 04-patterns/PATTERNS.md  11 种页面模式
 └── 05-gaps/
-    ├── GAPS.md            12 类组件缺口
+    ├── GAPS.md            7 类组件缺口
     └── EXPORT.md          数据重新导出说明
 ```
 
@@ -134,7 +136,7 @@ td-ui-kit/
 | 图标 | 2362（outline 1332 + filled 1030） |
 | 图标 SVG 路径 | 44 |
 | 页面模式 | 11 |
-| 组件缺口 | 12 类 |
+| 组件缺口 | 7 类 |
 | 硬约束 | 12 条 |
 
 ---
@@ -253,6 +255,6 @@ td-ui-kit/
 
 ## 版本
 
-当前 `v0.16`。变更见 `CHANGELOG.md`（含发版规则）。
+当前 `v0.17`。变更见 `CHANGELOG.md`（含发版规则）。
 
 **每改动一次规范就升一次版本**，升版要做三件事：改这里第 3 行的版本号、在 CHANGELOG 加一节、提交信息带版本号。

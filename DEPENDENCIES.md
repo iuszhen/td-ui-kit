@@ -6,7 +6,7 @@
 
 ## 一句话回答
 
-> 产品和前端**不需要**连接你的 Figma。整个 `td-kit-s/` 文件夹是**自包含**的，拷过去就能交付给 AI 使用。
+> 产品和前端**不需要**连接你的 Figma。整个 `td-ui-kit/` 文件夹是**自包含**的，拷过去就能交付给 AI 使用。
 
 ---
 
@@ -61,7 +61,6 @@ AI 读到这个就知道能怎么变，不需要拿组件 ID 去实例化。
 | 文件 | 依赖 Figma？ | 需要连网？ | 说明 |
 |---|---|---|---|
 | `README.md` | ❌ | ❌ | 纯文档 |
-| `PROMPT.md` | ❌ | ❌ | 纯文档 |
 | `01-rules/RULES.md` | ❌ | ✅ 查 API 时 | 给了 tdesign.tencent.com 链接 |
 | `02-tokens/tokens.json` | ❌ | ❌ | 色值已固化 |
 | `02-tokens/tokens.css` | ❌ | ❌ | 可直接引入 |
@@ -72,8 +71,6 @@ AI 读到这个就知道能怎么变，不需要拿组件 ID 去实例化。
 | `05-gaps/GAPS.md` | ❌ | ❌ | 纯文档 |
 | `05-gaps/EXPORT.md` | ✅ **需要** | ✅ | **只在重新导出数据时才用**，日常不用 |
 | `03-components/EXPORT-ICONS.md` | ✅ **需要** | ✅ | 全量图标导出，可选 |
-| `check.js` | ❌ | ❌ | 纯本地 Node 脚本 |
-| `examples/` | ❌ | ❌ | 静态 HTML |
 
 **只有 `EXPORT.md` 和 `EXPORT-ICONS.md` 需要 Figma**，因为它们是「数据过期了怎么重新导出」的操作手册。
 
@@ -89,19 +86,7 @@ AI 读到这个就知道能怎么变，不需要拿组件 ID 去实例化。
 
 AI 能直接读 `.md` 和 `.json`，不需要任何环境。
 
-### 想跑合规检查：需要 Node.js
-
-```bash
-node check.js output/页面名/index.html
-```
-
-| 项 | 要求 |
-|---|---|
-| Node.js | ≥ 14（只用了 `fs` `path`，无第三方依赖） |
-| 网络 | 不需要 |
-| Figma | 不需要 |
-
-没装 Node 也不影响出页面，只是没法自动检查，退回人工看 `RULES.md` 的自检清单。
+**合规检查靠人工看 `RULES.md` 的 R10 自检清单，没有自动化脚本。**
 
 ### 想跑 Vue 代码：需要 npm
 
@@ -123,7 +108,7 @@ npm i tdesign-mobile-vue
 给 AI：
 
 ```
-读完 td-kit-s 文件夹，帮我做一个付款申请页。
+读完 td-ui-kit 文件夹，帮我做一个付款申请页。
 按 README.md 的流程走，产出 index.html。
 ```
 
@@ -142,7 +127,7 @@ AI 输出单文件 HTML，**双击就能在浏览器打开**，不依赖任何�
 ### 场景三：设计评审要看清单
 
 ```
-读完 td-kit-s，帮我review这个页面用到的组件和 token，
+读完 td-ui-kit，帮我review这个页面用到的组件和 token，
 并列出缺口。
 ```
 
@@ -169,14 +154,14 @@ AI 输出规格文档，不动代码。
 改 `02-tokens/tokens.json` 和 `03-components/components.json`，然后：
 
 1. 同步改 `02-tokens/tokens.css`
-2. 跑一次 `check.js` 确认新值能通过
+2. 用 R10 自检清单过一次，确认新值没有违反 R1
 3. 在 `05-gaps/GAPS.md` 记录改了什么
 
 ### Q：AI 产出的页面和 Figma 里长得不一样？
 
 可能原因：
 
-1. AI 没用 token（跑 `check.js` 能查出来）
+1. AI 没用 token（对着 R1 检查有没有写死色值/字号）
 2. 文件夹里的数据和 Figma 不同步（重新导出）
 3. AI 用了错的组件变体（看 `components.json` 的 `recommended`）
 
@@ -205,7 +190,7 @@ AI 输出规格文档，不动代码。
 没有的标 🚧 并说明。
 ```
 
-这样就能跑。剩下的 `PATTERNS.md`、`ICONS.md`、`GAPS.md`、`check.js` 是提升质量的，不是必需的。
+这样就能跑。剩下的 `PATTERNS.md`、`ICONS.md`、`GAPS.md` 是提升质量的，不是必需的。
 
 ---
 

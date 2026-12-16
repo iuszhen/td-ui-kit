@@ -44,20 +44,18 @@ icons.outline.filter(n => n.includes('arrow'));    // 所有箭头
 
 ---
 
-## 已验证可用
+## 怎么校验图标名
 
-`check.js` 的 R11 规则会自动读这个文件校验图标名（2362 个合法名）。
+**没有自动脚本了，人工核对。**
 
-```bash
-node check.js output/页面名/index.html
-```
+每个用到的图标名，到 `ALL-ICONS.json` 的 `outline` / `filled` 数组里搜一下，搜不到就是写错了。
 
-如果代码里写了不存在的图标名，会被抓出来：
+常见写错的情况：
 
 ```
-[R11] 2 个图标名不在图标库内（共校验 2362 个合法名）
-     · icon-plus
-     · FilePdf
+✗ icon-plus        —— 库里的名字是 plus（没有 icon- 前缀）
+✗ FilePdf          —— 库里的名字是全小写（如 file-pdf）
+✗ 自己造的 name    —— 库里没有，就该标 🚧
 ```
 
 ---
@@ -126,4 +124,4 @@ Figma 里存在两个重复的组件名：
 - AI「推测」的名字（`icon-plus`、`icon-delete`）
 - 从其他平台搬来的名字（Element Plus 的 `plus`、Ant Design 的 `PlusOutlined`）
 
-拿不准就查 `ALL-ICONS.json`，或者跑 `check.js`。
+拿不准就查 `ALL-ICONS.json`，搜不到就是写错了。

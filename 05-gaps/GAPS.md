@@ -131,7 +131,7 @@
 
 > 生成时间：2026-12-14
 > 设计稿：output/<页面名>/index.html
-> 依据：td-kit-s 05-gaps/GAPS.md
+> 依据：td-ui-kit 05-gaps/GAPS.md
 
 ## 缺口清单
 

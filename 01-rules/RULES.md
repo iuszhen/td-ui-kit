@@ -418,7 +418,7 @@ token 分两层，**只准用语义层**：
 | 修饰符 | `t-组件名--变体` | `t-button--primary`、`t-tag--large` |
 | 元素 | `t-组件名__元素` | `t-button__content`、`t-cell__title` |
 
-**自查**：`check.js` 的 R3 规则会统计 `t-*` 类名占比，低于 15% 直接判不合格，等于 0 报「全是手搓的」。
+**自查**：数一下产出代码里 `t-*` 类名的数量。**如果全是自己起的类名，说明整页都是手搓的，不合格。**
 
 **注意**：业务布局容器（页面骨架、区块标题、底部操作栏）允许自建类名，因为它们不是 TDesign 组件。但要和 `t-*` 区分开，命名上不要用 `t-` 前缀。
 
@@ -544,19 +544,19 @@ app.use(TDesign);
 ### 第 2 步：产出代码里的标记
 
 ```html
-<!-- 🚧 GAP-001 开始：日期区间选择器（组件库无） -->
+<!-- 🚧 GAP-001 开始：大字号金额输入（组件库无） -->
 <div class="td-gap" data-gap="GAP-001">
   <span class="td-gap__label">🚧 待 UI 补设计</span>
-  <div class="td-gap__placeholder">日期区间选择器</div>
+  <div class="td-gap__placeholder">大字号金额输入</div>
 </div>
 <!-- 🚧 GAP-001 结束 -->
 ```
 
 ```vue
-<!-- 🚧 GAP-001 开始：日期区间选择器（组件库无） -->
+<!-- 🚧 GAP-001 开始：大字号金额输入（组件库无） -->
 <div class="td-gap" data-gap="GAP-001">
   <span class="td-gap__label">🚧 待 UI 补设计</span>
-  <div class="td-gap__placeholder">日期区间选择器</div>
+  <div class="td-gap__placeholder">大字号金额输入</div>
 </div>
 <!-- 🚧 GAP-001 结束 -->
 ```
@@ -569,9 +569,9 @@ app.use(TDesign);
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--td-comp-margin-xs);
   min-height: 88px;
-  padding: 16px;
+  padding: var(--td-comp-paddingTB-l) var(--td-comp-paddingLR-l);
   background: repeating-linear-gradient(
     45deg,
     rgba(237, 123, 47, 0.04),
@@ -603,11 +603,11 @@ app.use(TDesign);
 产出完成后，回复里必须有这一段：
 
 ```markdown
-## 🚧 需要 UI 协助（2 项）
+## 🚧 需要 UI 协助（1 项）
 
 | 编号 | 位置 | 缺什么 | 影响 |
 |---|---|---|---|
-| GAP-001 | 筛选区 | 日期区间选择器 | 该区域当前是占位块，无法交互 |
+| GAP-001 | 金额区 | 大字号金额输入 | 该区域当前是占位块，无法交互 |
 
 补齐后需重新生成本页面。
 ```
@@ -625,7 +625,7 @@ app.use(TDesign);
 | 用 `<input type="date">` 冒充日期选择器 | 浏览器原生控件，与 TDesign 视觉完全不兼容 |
 | 用 `Select` 冒充"多选 + 搜索 + 分组" | 交互能力差太远，用户会以为是 bug |
 | 用 `Cell` 拼表单字段行 | TDesign Mobile 的 Cell 没有右侧 value 位，必须用 `Input` |
-| 自己画 SVG 图标 | 库里有 2364 个图标，没有的就标缺口（详见 `03-components/ICONS.md`） |
+| 自己画 SVG 图标 | 库里有 2362 个图标名，没有的就标缺口（详见 `03-components/ICONS.md`） |
 | 用 emoji 当图标 | 同上 |
 | 猜图标名（`icon-plus`、`icon_delete`） | 图标名没有统一前缀，猜必错。查 `ICONS.md` 第四节 |
 | "简化"设计：把两栏砍成一栏、把图表换成数字 | 这是改需求，不是实现需求 |

@@ -2,7 +2,7 @@
   "$meta": {
     "source": "tdesign-mobile-vue@1.5.0 官方样式表（unpkg 逐组件下载）",
     "exportedAt": "2026-12-14",
-    "purpose": "纯 HTML 原型里 TDesign 组件表现为 t-* 类名。这份清单用于 check.js 的 R3/R4 检查，以及手写 HTML 时对照真实类名。",
+    "purpose": "纯 HTML 原型里 TDesign 组件表现为 t-* 类名。这份清单用于手写 HTML 时对照真实类名（对照 R3 自查）。",
     "convention": "基础类 t-xxx，修饰符 t-xxx--yyy，元素 t-xxx__yyy（BEM）",
     "example": "<button class=\"t-button t-button--primary t-button--size-medium\"><span class=\"t-button__content\">提交</span></button>",
     "note": "t-icon 是图标组件的类名，图标本身用 svg 或 iconfont，不在本清单内。"
